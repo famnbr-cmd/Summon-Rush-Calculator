@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Summon Rush Shard Calculator</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #121824;
+      color: #e2e8f0;
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+    }
+    .calculator {
+      background: #1e293b;
+      padding: 24px;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    }
+    h2 {
+      text-align: center;
+      margin-top: 0;
+      color: #f1f5f9;
+    }
+    .shard-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      background: #0f172a;
+      padding: 12px;
+      border-radius: 8px;
+    }
+    .shard-label {
+      font-weight: 600;
+    }
+    .shard-pts {
+      font-size: 0.8em;
+      color: #94a3b8;
+    }
+    input[type="number"] {
+      width: 80px;
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #fff;
+      font-size: 1rem;
+      text-align: center;
+    }
+    .total-box {
+      margin-top: 20px;
+      padding: 16px;
+      background: #2563eb;
+      border-radius: 8px;
+      text-align: center;
+    }
+    .total-title {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .total-points {
+      font-size: 2rem;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<div class="calculator">
+  <h2>Summon Rush Calculator</h2>
+  
+  <div class="shard-row">
+    <div>
+      <div class="shard-label" style="color: #4ade80;">Mystery Shard</div>
+      <div class="shard-pts">1 Point</div>
+    </div>
+    <input type="number" id="mystery" value="0" min="0" oninput="calculateTotal()">
+  </div>
+
+  <div class="shard-row">
+    <div>
+      <div class="shard-label" style="color: #60a5fa;">Ancient Shard</div>
+      <div class="shard-pts">20 Points</div>
+    </div>
+    <input type="number" id="ancient" value="0" min="0" oninput="calculateTotal()">
+  </div>
+
+  <div class="shard-row">
+    <div>
+      <div class="shard-label" style="color: #c084fc;">Void Shard</div>
+      <div class="shard-pts">120 Points</div>
+    </div>
+    <input type="number" id="void" value="0" min="0" oninput="calculateTotal()">
+  </div>
+  
+  <div class="shard-row">
+    <div>
+      <div class="shard-label" style="color: #f43f5e;">Prism Crystal</div>
+      <div class="shard-pts">200 Points</div>
+    </div>
+    <input type="number" id="prism" value="0" min="0" oninput="calculateTotal()">
+  </div>
+  <div class="shard-row">
+    <div>
+      <div class="shard-label" style="color: #facc15;">Sacred Shard</div>
+      <div class="shard-pts">500 Points</div>
+    </div>
+    <input type="number" id="sacred" value="0" min="0" oninput="calculateTotal()">
+  </div>
+
+
+
+  <div class="total-box">
+    <div class="total-title">Total Points</div>
+    <div class="total-points" id="totalPts">0</div>
+  </div>
+</div>
+
+<script>
+  function calculateTotal() {
+    const mystery = (parseInt(document.getElementById('mystery').value) || 0) * 1;
+    const ancient = (parseInt(document.getElementById('ancient').value) || 0) * 20;
+    const voidShard = (parseInt(document.getElementById('void').value) || 0) * 120;
+    const sacred = (parseInt(document.getElementById('sacred').value) || 0) * 500;
+    const prism = (parseInt(document.getElementById('prism').value) || 0) * 300;
+
+    const total = mystery + ancient + voidShard + sacred + prism;
+    document.getElementById('totalPts').textContent = total.toLocaleString();
+  }
+</script>
+
+</body>
+</html>
